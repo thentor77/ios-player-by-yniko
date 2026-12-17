@@ -131,13 +131,13 @@ struct LibraryScreen: View {
         List {
             if !store.favoriteSongs.isEmpty {
                 NavigationLink {
-                    TrackCollectionScreen(title: text(store, "Избранное", "Favorites"), songs: store.favoriteSongs, showPlayer: $showPlayer)
+                    TrackCollectionScreen(showPlayer: $showPlayer, title: text(store, "Избранное", "Favorites"), songs: store.favoriteSongs)
                 } label: { Label(text(store, "Избранное", "Favorites"), systemImage: "heart.fill") }
             }
             Section(text(store, "Альбомы", "Albums")) {
                 ForEach(store.albumNames, id: \.self) { album in
                     let items = store.sortedSongs.filter { $0.album == album }
-                    NavigationLink { TrackCollectionScreen(title: album, songs: items, showPlayer: $showPlayer) } label: {
+                    NavigationLink { TrackCollectionScreen(showPlayer: $showPlayer, title: album, songs: items) } label: {
                         Label { VStack(alignment: .leading) { Text(album); Text(items.first?.artist ?? "").font(.caption).foregroundStyle(PlayerPalette.muted) } } icon: { Artwork(song: items.first, size: 42) }
                     }
                 }
@@ -145,7 +145,7 @@ struct LibraryScreen: View {
             Section(text(store, "Исполнители", "Artists")) {
                 ForEach(store.artistNames, id: \.self) { artist in
                     let items = store.sortedSongs.filter { $0.artist == artist }
-                    NavigationLink { TrackCollectionScreen(title: artist, songs: items, showPlayer: $showPlayer) } label: {
+                    NavigationLink { TrackCollectionScreen(showPlayer: $showPlayer, title: artist, songs: items) } label: {
                         Label { Text(artist) } icon: { Image(systemName: "person.crop.circle.fill").font(.title2).foregroundStyle(PlayerPalette.accent(store.theme)) }
                     }
                 }
@@ -174,13 +174,13 @@ struct PlaylistsScreen: View {
         List {
             Section {
                 NavigationLink {
-                    TrackCollectionScreen(title: text(store, "Избранное", "Favorites"), songs: store.favoriteSongs, showPlayer: $showPlayer)
+                    TrackCollectionScreen(showPlayer: $showPlayer, title: text(store, "Избранное", "Favorites"), songs: store.favoriteSongs)
                 } label: { Label(text(store, "Избранное", "Favorites"), systemImage: "heart.fill") }
             }
             Section(text(store, "Твои плейлисты", "Your playlists")) {
                 ForEach(store.playlists) { playlist in
                     NavigationLink {
-                        PlaylistDetailScreen(playlist: playlist, showPlayer: $showPlayer)
+                        PlaylistDetailScreen(showPlayer: $showPlayer, playlist: playlist)
                     } label: {
                         Label { VStack(alignment: .leading) { Text(playlist.name); Text(text(store, "\(playlist.songIDs.count) треков", "\(playlist.songIDs.count) songs")).font(.caption).foregroundStyle(PlayerPalette.muted) } } icon: { Image(systemName: "music.note.list").foregroundStyle(PlayerPalette.accent(store.theme)) }
                     }
@@ -203,7 +203,7 @@ struct PlaylistDetailScreen: View {
     @Binding var showPlayer: Bool
     let playlist: UserPlaylist
     var body: some View {
-        TrackCollectionScreen(title: playlist.name, songs: store.songs(in: playlist), showPlayer: $showPlayer)
+        TrackCollectionScreen(showPlayer: $showPlayer, title: playlist.name, songs: store.songs(in: playlist))
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(role: .destructive) { store.deletePlaylist(playlist) } label: { Image(systemName: "trash") } } }
     }
 }
