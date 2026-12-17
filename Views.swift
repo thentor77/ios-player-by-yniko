@@ -14,6 +14,7 @@ private enum PlayerPalette {
     }
 }
 
+@MainActor
 private func text(_ store: PlayerStore, _ ru: String, _ en: String) -> String {
     store.language == "ru" ? ru : en
 }
