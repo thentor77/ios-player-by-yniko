@@ -1,18 +1,26 @@
 name: DeezerAmoled
+options:
+  bundleIdPrefix: com.yniko
+  deploymentTarget:
+    iOS: "16.0"
 targets:
   DeezerAmoled:
     type: application
     platform: iOS
-    deploymentTarget: "16.0"
     sources:
-      - path: .
-        includes: ["*.swift"]
+      - App.swift
+      - PlayerStore.swift
+      - Views.swift
     settings:
-      PRODUCT_BUNDLE_IDENTIFIER: com.example.deezeramoled
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yniko.deezeramoled
+        SWIFT_VERSION: "5.0"
     info:
       path: Info.plist
       properties:
+        CFBundleDisplayName: Deezer Amoled
         UILaunchScreen: {}
-        UIBackgroundModes: [audio]
+        UIBackgroundModes:
+          - audio
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true

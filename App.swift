@@ -2,10 +2,13 @@ import SwiftUI
 
 @main
 struct DeezerAmoledApp: App {
-    @StateObject private var player = PlayerStore()
+    @StateObject private var store = PlayerStore()
+
     var body: some Scene {
         WindowGroup {
-            RootView().environmentObject(player).preferredColorScheme(.dark).tint(.orange)
+            PlayerRootView()
+                .environmentObject(store)
+                .preferredColorScheme(.dark)
         }
     }
 }
