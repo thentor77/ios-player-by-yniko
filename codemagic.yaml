@@ -1,0 +1,39 @@
+workflows:
+  build_unsigned_ipa:
+    name: Build unsigned iOS IPA
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate Xcode project
+        script: xcodegen generate
+      - name: Build iOS app without signing
+        script: |
+          set -e
+          xcodebuild \
+            -project DeezerAmoled.xcodeproj \
+            -scheme DeezerAmoled \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Package unsigned IPA
+        script: |
+          set -e
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/DeezerAmoled.app Payload/
+          /usr/bin/zip -r -X DeezerAmoled-unsigned.ipa Payload
+    artifacts:
+      - DeezerAmoled-unsigned.ipa
+      - /tmp/xcodebuild_logs/*.log
