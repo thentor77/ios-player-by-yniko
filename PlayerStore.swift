@@ -29,9 +29,7 @@ struct UserPlaylist: Identifiable, Codable, Hashable {
 
 @MainActor
 final class PlayerStore: ObservableObject {
-    static var documentsURL: URL {
-        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-    }
+    nonisolated static let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
 
     @Published private(set) var songs: [Song] = []
     @Published private(set) var favorites: Set<String> = []
